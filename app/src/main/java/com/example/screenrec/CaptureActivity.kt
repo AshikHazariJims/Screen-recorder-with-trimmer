@@ -15,7 +15,7 @@ class CaptureActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         FloatingService.send(this, FloatingService.HIDE) // button recording-e jeno na ashe
-        val wantMic = getSharedPreferences("rec", Context.MODE_PRIVATE).getInt("aud", 0) == 1
+        val wantMic = getSharedPreferences("rec", Context.MODE_PRIVATE).getInt("aud", 0) != 0
         if (wantMic && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 2)
         else askProjection()

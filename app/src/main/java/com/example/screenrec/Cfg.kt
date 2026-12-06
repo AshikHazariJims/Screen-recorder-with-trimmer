@@ -12,7 +12,7 @@ object Cfg {
     val resLabels = listOf("1080p", "720p", "480p")
     val longSide = listOf(1920, 1280, 800)
     val fpsOpts = listOf(24, 30, 60)
-    val audioLabels = listOf("Mute", "Microphone")
+    val audioLabels = listOf("Mute", "Microphone", "Internal audio", "Internal + Microphone")
     val delayLabels = listOf("No delay", "3 sec", "5 sec", "10 sec")
     val delayOpts = listOf(0, 3, 5, 10)
     val vibLabels = listOf("Off", "Every 1 min", "Every 5 min", "Every 10 min", "Every 15 min")
@@ -51,7 +51,7 @@ object Cfg {
             putExtra("dpi", dm.densityDpi)
             putExtra("fps", fpsOpts[p.getInt("fps", 1).coerceIn(0, 2)])
             putExtra("bitrate", bits[p.getInt("bit", 2).coerceIn(0, bits.size - 1)] * 1_000_000)
-            putExtra("mic", p.getInt("aud", 0) == 1)
+            putExtra("aud", p.getInt("aud", 0).coerceIn(0, 3))
             putExtra("delay", max(delayOpts[p.getInt("dly", 0).coerceIn(0, 3)], minDelay))
         }
     }
