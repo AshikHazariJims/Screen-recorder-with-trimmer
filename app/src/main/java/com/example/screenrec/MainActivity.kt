@@ -96,6 +96,8 @@ class MainActivity : Activity() {
         root.addView(note("Pause hole [Resume][Stop] panel ashe. Volume use korle \"Recorder volume shortcut\" " +
             "Accessibility-te on koro; tokhon recording-er shomoy volume key onno kaje lagbe na."))
 
+        root.addView(note("Internal audio: Android 10+. Kono kono app (jemon Netflix, call) nijei audio capture block kore, " +
+            "tokhon oi app-er awaaj record hobe na. Internal + Mic dile speaker-er awaaj mic-eo dhora porte pare, tai headphone bhalo."))
         root.addView(note("Koto minute holo dekhte: pause koro (invisible spot-e 2 baar tap). Pause-er shomoy " +
             "panel-e shomoy dekhabe, ar pause-er shomoy kichu record hoy na. Ba Vibrate alert on koro."))
         root.addView(Button(this).apply {
